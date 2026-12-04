@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: news-verification-sources
+    runtime: python
+    rootDir: backend/fastapi
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn api.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: FRONTEND_ORIGINS
+        value: https://your-frontend.vercel.app,http://localhost:5173
+
+  - type: web
+    name: news-verification-api
+    runtime: node
+    rootDir: backend/node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: NEWSAPIURL
+        value: https://news-verification-sources.onrender.com/api/analyze
+      - key: FRONTEND_ORIGINS
+        value: https://your-frontend.vercel.app,http://localhost:5173
